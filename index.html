@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form 3: Website Design (Templates) - Prepared By Mr. Katongo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #eef2ff; }
+        @keyframes scrollText { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .scrolling-container { width: 100%; overflow: hidden; background: #4338ca; color: white; padding: 12px 0; position: fixed; top: 0; left: 0; z-index: 50; white-space: nowrap; }
+        .scrolling-text { display: inline-block; animation: scrollText 15s linear infinite; font-weight: 800; text-transform: uppercase; }
+        @keyframes rotateTitle { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .rotating-section { display: flex; justify-content: center; margin-top: 3rem; margin-bottom: 1.5rem; }
+        .rotating-text { display: inline-block; animation: rotateTitle 15s linear infinite; transform-origin: center; }
+        .selected { border-color: #4338ca !important; background-color: #eef2ff !important; }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; padding: 0 !important; }
+            .print-card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; border-radius: 0 !important; }
+            .scrolling-container, .rotating-section { display: none !important; }
+        }
+    </style>
+</head>
+<body class="p-4 pt-24 min-h-screen flex flex-col items-center">
+    <div class="scrolling-container no-print">
+        <div class="scrolling-text">Prepared By Mr. Katongo • Form 3 ICT: Website Design Using Templates (3.1.1.1) • Knowledge Is Power • Prepared By Mr. Katongo</div>
+    </div>
+
+    <div class="max-w-3xl w-full">
+        <div id="reg-box" class="bg-white p-10 rounded-[40px] shadow-2xl border border-indigo-100 no-print">
+            <h2 class="text-2xl font-black text-indigo-950 mb-2 uppercase text-center">Website Design Using Templates</h2>
+            <p class="text-center font-black text-indigo-600 uppercase tracking-[0.2em] text-[12px] mb-8">FORM 3 ICT • COMPETENCE 3.1.1.1</p>
+
+            <h3 class="text-xl font-black text-slate-700 mb-4 uppercase">Pupil's Registration</h3>
+            <p class="text-xs text-slate-400 mb-4 font-bold uppercase tracking-widest">* Name is required to start</p>
+
+            <input type="text" id="sName" oninput="validate()" placeholder="Enter Full Name (Required)" class="w-full p-4 mb-4 border rounded-2xl outline-none focus:ring-4 focus:ring-indigo-100 transition">
+            <input type="text" id="sId" oninput="validate()" placeholder="Enter Pupil's ID Number (Optional)" class="w-full p-4 mb-6 border rounded-2xl outline-none focus:ring-4 focus:ring-indigo-100 transition">
+
+            <button onclick="start()" id="startB" disabled class="w-full bg-indigo-600 text-white py-5 rounded-2xl font-black opacity-30 shadow-lg uppercase tracking-widest transition-all">Begin Assessment</button>
+        </div>
+
+        <div id="quiz-box" class="hidden bg-white p-10 rounded-[40px] shadow-2xl border border-indigo-100 no-print">
+            <div class="flex justify-between items-center mb-8 border-b pb-4">
+                <div class="bg-indigo-50 px-4 py-2 rounded-full border border-indigo-100"><span id="timer" class="font-black text-indigo-700">00:00</span></div>
+                <span id="prog" class="text-xs font-black text-slate-400 uppercase tracking-widest"></span>
+            </div>
+            <h2 id="qText" class="text-2xl font-bold text-slate-800 mb-10 leading-tight"></h2>
+            <div id="opts" class="space-y-4"></div>
+            <div class="flex justify-end mt-10">
+                <button id="nextB" disabled class="bg-indigo-600 text-white px-12 py-4 rounded-2xl font-black shadow-lg disabled:opacity-20 uppercase tracking-widest">Next Question</button>
+            </div>
+        </div>
+
+        <div id="res-box" class="hidden space-y-8">
+            <div class="bg-white p-10 rounded-[40px] shadow-2xl border-b-[12px] border-indigo-600 print-card">
+                <h2 class="text-3xl font-black text-slate-800 text-center uppercase mb-1 tracking-tight">Official ICT Report</h2>
+                <p class="text-center font-black text-indigo-600 uppercase tracking-[0.2em] text-[10px] mb-1">TOPIC: 3.1 WEBSITE DESIGN (TEMPLATES)</p>
+                <p class="text-center font-black text-indigo-600 uppercase tracking-[0.2em] text-[10px] mb-8">Approved By Mr. Katongo</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-8 bg-slate-50 p-6 rounded-3xl border border-indigo-100">
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pupil's Name:</p><p id="rn" class="font-black text-slate-800 text-lg"></p></div>
+                    <div><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Pupil's ID Number:</p><p id="ri" class="font-black text-slate-800 text-lg"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Attempt(s):</p><p id="ra" class="font-black text-indigo-600"></p></div>
+                    <div class="mt-2"><p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Time Taken:</p><p id="rt" class="font-black text-slate-800"></p></div>
+                </div>
+
+                <div class="text-center py-4">
+                    <p class="text-7xl font-black text-indigo-600 mb-2"><span id="pct"></span>%</p>
+                    <p class="text-xl font-bold text-slate-700 uppercase">Total Marks: <span id="raw"></span></p>
+                    <p id="grade" class="mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest"></p>
+                    <p id="auto-status" class="mt-4 text-[10px] font-bold text-slate-400 uppercase italic">Processing The Results...</p>
+                </div>
+
+                <div class="mt-8 p-6 bg-indigo-50 rounded-3xl border border-indigo-100 italic">
+                    <p class="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">Teacher's Remarks:</p>
+                    <p id="remarks" class="text-slate-700 font-semibold leading-relaxed"></p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 mt-10 no-print">
+                    <button id="submitBtn" onclick="submitToSheets()" class="bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all">Manual Submit</button>
+                    <button onclick="window.print()" class="bg-indigo-600 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Print Report / PDF</button>
+                    <button onclick="restart()" class="bg-slate-800 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl">Retake Quiz</button>
+                </div>
+
+                <!-- Hidden affiliate banner (shown only after quiz finishes, hidden on retake & print) -->
+                <div id="affiliate-banner" class="hidden mt-8 p-6 bg-indigo-50 rounded-3xl border border-indigo-100 text-center no-print">
+                    <p class="text-sm font-bold text-slate-700 mb-3">
+                        For Teachers &amp; Business Owners: Promoting a school, tutoring service, or shop online?
+                    </p>
+                    <a href="https://getstartedtiktok.partnerlinks.io/egmrswqbskhx"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-slate-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-slate-800 transition-all">
+                        Get Started with TikTok Ads
+                    </a>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-[40px] shadow-xl border border-indigo-100 print-card">
+                <h3 class="text-xl font-black text-slate-800 mb-8 border-b pb-4">Performance Review</h3>
+                <div id="revList" class="space-y-6"></div>
+                <div class="mt-12 pt-8 border-t text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Form 3 ICT • Prepared By Mr. Katongo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="rotating-section no-print">
+        <div class="rotating-text bg-white px-10 py-5 rounded-full shadow-lg border-2 border-indigo-100 font-black text-indigo-700 uppercase text-xs tracking-widest">Prepared By Mr. Katongo</div>
+    </footer>
+    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-6 no-print">&copy; <span id="copyYear">2026</span> Prepared By Mr. Katongo</p>
+
+    <script>
+        const data = [
+            {
+                question: "What is website designing?",
+                correctText: "Planning, structuring, and creating web pages to display information on the web.",
+                rationale: "Website designing involves arranging layout, text, media, and navigation so visitors can use a site effectively.",
+                answerOptions: [
+                    {text: "Planning, structuring, and creating web pages to display information on the web.", isCorrect: true},
+                    {text: "Assembling computer power supplies inside a tower case.", isCorrect: false},
+                    {text: "Printing physical flyers on a laser printer only.", isCorrect: false},
+                    {text: "Deleting browser cache to increase RAM size.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What is a website template when designing web pages?",
+                correctText: "A pre-designed layout structure that you customize with your own content.",
+                rationale: "Templates provide ready-made sections, typography, and color schemes so you can organize content faster.",
+                answerOptions: [
+                    {text: "A pre-designed layout structure that you customize with your own content.", isCorrect: true},
+                    {text: "A physical cable that connects a router to a modem.", isCorrect: false},
+                    {text: "A virus that locks image files on a flash drive.", isCorrect: false},
+                    {text: "An offline spreadsheet formula used for sorting numbers.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which of the following is a tool used for creating or designing web pages or templates?",
+                correctText: "Google Sites",
+                rationale: "Google Sites, WordPress, Canva, and Publisher are tools commonly used to design layouts or web pages.",
+                answerOptions: [
+                    {text: "Google Sites", isCorrect: true},
+                    {text: "Windows Task Manager", isCorrect: false},
+                    {text: "Disk Defragmenter", isCorrect: false},
+                    {text: "BIOS Setup Utility", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which website builder or template platform is widely used to create and manage websites?",
+                correctText: "WordPress",
+                rationale: "WordPress provides themes and templates for structuring, customizing, and publishing websites.",
+                answerOptions: [
+                    {text: "WordPress", isCorrect: true},
+                    {text: "Snipping Tool", isCorrect: false},
+                    {text: "Calculator", isCorrect: false},
+                    {text: "Command Prompt", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which graphic and layout tools are listed for designing templates and visual pages?",
+                correctText: "Canva and Publisher",
+                rationale: "Canva and Microsoft Publisher offer structured templates for arranging headings, text blocks, and visual media.",
+                answerOptions: [
+                    {text: "Canva and Publisher", isCorrect: true},
+                    {text: "Antivirus Scanner and Registry Editor", isCorrect: false},
+                    {text: "HDMI Splitter and Ethernet Switch", isCorrect: false},
+                    {text: "ZIP Extractor and Partition Manager", isCorrect: false}
+                ]
+            },
+            {
+                question: "Why is organizing content within a template important before publishing?",
+                correctText: "It makes headings, text, and media clear and easy for visitors to follow.",
+                rationale: "Logical content organization prevents clutter and helps readers find key information quickly.",
+                answerOptions: [
+                    {text: "It makes headings, text, and media clear and easy for visitors to follow.", isCorrect: true},
+                    {text: "It permanently removes all images from the page.", isCorrect: false},
+                    {text: "It stops web browsers from loading the page.", isCorrect: false},
+                    {text: "It converts every paragraph into encrypted code.", isCorrect: false}
+                ]
+            },
+            {
+                question: "When customizing a template for a school science page, what should you do?",
+                correctText: "Replace placeholder text and media with relevant science topics and visuals.",
+                rationale: "Suitable customization aligns the template's text, colors, and media with the actual subject and audience.",
+                answerOptions: [
+                    {text: "Replace placeholder text and media with relevant science topics and visuals.", isCorrect: true},
+                    {text: "Leave unrelated sample text and random stock images untouched.", isCorrect: false},
+                    {text: "Make body text unreadable against the background color.", isCorrect: false},
+                    {text: "Remove every heading and section label on the page.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which media elements can be added to customize a web page template suitably?",
+                correctText: "Images, videos, and audio",
+                rationale: "Adding relevant images, videos, and audio helps explain ideas and engage visitors.",
+                answerOptions: [
+                    {text: "Images, videos, and audio", isCorrect: true},
+                    {text: "Only unformatted system log files", isCorrect: false},
+                    {text: "Only compressed .exe installers", isCorrect: false},
+                    {text: "Hardware motherboard drivers", isCorrect: false}
+                ]
+            },
+            {
+                question: "What is the best practice when inserting images into a customized template?",
+                correctText: "Use clear, relevant images that fit the layout without slowing down the page.",
+                rationale: "Appropriate, well-sized images support the message while keeping the page clean and responsive.",
+                answerOptions: [
+                    {text: "Use clear, relevant images that fit the layout without slowing down the page.", isCorrect: true},
+                    {text: "Stretch tiny thumbnails across the entire screen until pixelated.", isCorrect: false},
+                    {text: "Insert unrelated pictures on every single line.", isCorrect: false},
+                    {text: "Hide all text behind dark images.", isCorrect: false}
+                ]
+            },
+            {
+                question: "When should you embed a video or audio clip into a web page template?",
+                correctText: "When it supports a demonstration, explanation, or message on the page.",
+                rationale: "Video and audio should add educational or informational value rather than acting as noise.",
+                answerOptions: [
+                    {text: "When it supports a demonstration, explanation, or message on the page.", isCorrect: true},
+                    {text: "Whenever you want visitors unable to read the headings.", isCorrect: false},
+                    {text: "Only if the clip has no connection to the page topic.", isCorrect: false},
+                    {text: "To replace the entire navigation menu.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What does 'publishing' a website mean?",
+                correctText: "Making the completed web pages live and accessible to intended viewers.",
+                rationale: "Publishing pushes your designed pages live so others can open and view them.",
+                answerOptions: [
+                    {text: "Making the completed web pages live and accessible to intended viewers.", isCorrect: true},
+                    {text: "Shutting down your computer and unplugging the monitor.", isCorrect: false},
+                    {text: "Renaming a folder on the desktop without saving changes.", isCorrect: false},
+                    {text: "Formatting a USB flash drive to factory defaults.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What should you do right before publishing a template-based web page?",
+                correctText: "Preview the layout and check text, links, and media for accuracy.",
+                rationale: "Reviewing before publishing catches typos, broken elements, and layout issues early.",
+                answerOptions: [
+                    {text: "Preview the layout and check text, links, and media for accuracy.", isCorrect: true},
+                    {text: "Skip checking spelling and leave placeholder labels like 'Lorem ipsum'.", isCorrect: false},
+                    {text: "Delete all sections of the page.", isCorrect: false},
+                    {text: "Turn off screen display contrast.", isCorrect: false}
+                ]
+            },
+            {
+                question: "How does a template help a beginner designing a web page?",
+                correctText: "It provides a structured starting point so design starts faster and stays consistent.",
+                rationale: "Templates give learners a ready structure for sections, alignment, and visual balance.",
+                answerOptions: [
+                    {text: "It provides a structured starting point so design starts faster and stays consistent.", isCorrect: true},
+                    {text: "It eliminates the need to organize any text or media.", isCorrect: false},
+                    {text: "It writes every school essay automatically without review.", isCorrect: false},
+                    {text: "It replaces the need for an internet browser to view pages.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Which layout choice improves readability on a customized web page?",
+                correctText: "Clear headings, short paragraphs, and consistent spacing.",
+                rationale: "Clean hierarchy and spacing make pages easier to scan and read on both desktop and mobile screens.",
+                answerOptions: [
+                    {text: "Clear headings, short paragraphs, and consistent spacing.", isCorrect: true},
+                    {text: "Walls of dense text with clashing neon colors.", isCorrect: false},
+                    {text: "Random font sizes on every single word.", isCorrect: false},
+                    {text: "Overlapping text boxes with no margins.", isCorrect: false}
+                ]
+            },
+            {
+                question: "If you are building a club or class page in Google Sites using a template, how should you group content?",
+                correctText: "Group related announcements, activities, and media into clear sections.",
+                rationale: "Grouping related items helps visitors understand each section's purpose at a glance.",
+                answerOptions: [
+                    {text: "Group related announcements, activities, and media into clear sections.", isCorrect: true},
+                    {text: "Mix unrelated topics randomly inside one paragraph.", isCorrect: false},
+                    {text: "Leave blank sections without titles or purpose.", isCorrect: false},
+                    {text: "Hide all navigation links.", isCorrect: false}
+                ]
+            },
+            {
+                question: "Why must color contrast in a customized template be chosen carefully?",
+                correctText: "So text remains legible against its background for all readers.",
+                rationale: "Good contrast between text and background prevents eye strain and keeps content readable.",
+                answerOptions: [
+                    {text: "So text remains legible against its background for all readers.", isCorrect: true},
+                    {text: "So light gray text disappears into a white background.", isCorrect: false},
+                    {text: "So visitors cannot read instructions.", isCorrect: false},
+                    {text: "Because color contrast controls CPU clock speed.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What is a key difference between a raw blank canvas and a template?",
+                correctText: "A template already includes a structured layout to guide content placement.",
+                rationale: "A blank canvas starts from nothing, whereas a template supplies an initial layout structure to adapt.",
+                answerOptions: [
+                    {text: "A template already includes a structured layout to guide content placement.", isCorrect: true},
+                    {text: "A template cannot have images or text added to it.", isCorrect: false},
+                    {text: "A blank canvas cannot be saved or shared.", isCorrect: false},
+                    {text: "A template only works on printed paper.", isCorrect: false}
+                ]
+            },
+            {
+                question: "When customizing a template with audio or video, what should you check?",
+                correctText: "That the media plays properly and matches the topic of the page.",
+                rationale: "Testing media ensures it loads reliably and reinforces the page's content.",
+                answerOptions: [
+                    {text: "That the media plays properly and matches the topic of the page.", isCorrect: true},
+                    {text: "That the audio plays loudly without any connection to the topic.", isCorrect: false},
+                    {text: "That broken media links are left uncorrected.", isCorrect: false},
+                    {text: "That all headings are deleted after adding video.", isCorrect: false}
+                ]
+            },
+            {
+                question: "What shows that Competence 3.1.1.1 has been achieved on a web design task?",
+                correctText: "Designing and publishing a well-organized web page using a suitably customized template.",
+                rationale: "Competence 3.1.1.1 centers on designing and publishing web pages using templates with organized, suitably customized content.",
+                answerOptions: [
+                    {text: "Designing and publishing a well-organized web page using a suitably customized template.", isCorrect: true},
+                    {text: "Memorizing definitions without organizing or customizing any web page.", isCorrect: false},
+                    {text: "Only opening a browser without creating any page.", isCorrect: false},
+                    {text: "Uninstalling the operating system.", isCorrect: false}
+                ]
+            },
+            {
+                question: "After publishing a web page created from a template, why is it good to review the live page?",
+                correctText: "To confirm everything displays as intended for visitors.",
+                rationale: "Checking the published page confirms that formatting, text, and media work properly after going live.",
+                answerOptions: [
+                    {text: "To confirm everything displays as intended for visitors.", isCorrect: true},
+                    {text: "To immediately delete the published page before anyone sees it.", isCorrect: false},
+                    {text: "To replace all educational text with random symbols.", isCorrect: false},
+                    {text: "To disconnect the device from all networks permanently.", isCorrect: false}
+                ]
+            }
+        ];
+
+        const currentYear = new Date().getFullYear();
+        document.getElementById('copyYear').innerText = currentYear > 2026 ? `2026–${currentYear}` : '2026';
+
+        let cur = 0, score = 0, history = [], t = 0, tInt, attempts = 0;
+        const iN = document.getElementById('sName'), iI = document.getElementById('sId'), sB = document.getElementById('startB');
+
+        function validate() {
+            const hasName = iN.value.trim().length > 0;
+            sB.disabled = !hasName;
+            sB.style.opacity = hasName ? '1' : '0.3';
+        }
+
+        function start() {
+            attempts++;
+            document.getElementById('reg-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            startTimer();
+            show();
+        }
+
+        function startTimer() {
+            clearInterval(tInt);
+            t = 0;
+            tInt = setInterval(() => {
+                t++;
+                let m = Math.floor(t / 60).toString().padStart(2, '0');
+                let s = (t % 60).toString().padStart(2, '0');
+                document.getElementById('timer').innerText = `${m}:${s}`;
+            }, 1000);
+        }
+
+        function show() {
+            const q = data[cur];
+            document.getElementById('nextB').disabled = true;
+            document.getElementById('prog').innerText = `Question ${cur + 1} of ${data.length}`;
+            document.getElementById('qText').innerText = q.question;
+            const oD = document.getElementById('opts');
+            oD.innerHTML = '';
+
+            const shuffled = [...q.answerOptions].sort(() => Math.random() - 0.5);
+            shuffled.forEach(o => {
+                const b = document.createElement('button');
+                b.className = "w-full text-left p-5 border-2 border-slate-100 rounded-3xl font-bold text-slate-700 transition hover:border-indigo-300";
+                b.innerText = o.text;
+                b.onclick = () => {
+                    Array.from(oD.children).forEach(c => c.classList.remove('selected'));
+                    b.classList.add('selected');
+                    b.dataset.c = o.isCorrect;
+                    b.dataset.t = o.text;
+                    document.getElementById('nextB').disabled = false;
+                };
+                oD.appendChild(b);
+            });
+        }
+
+        document.getElementById('nextB').onclick = () => {
+            const sel = document.querySelector('.selected');
+            const isC = sel.dataset.c === "true";
+            if (isC) score++;
+            history.push({ q: data[cur].question, u: sel.dataset.t, c: data[cur].correctText, r: data[cur].rationale, isC });
+            cur++;
+            if (cur < data.length) show(); else finish();
+        };
+
+        function finish() {
+            clearInterval(tInt);
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('res-box').classList.remove('hidden');
+            document.getElementById('affiliate-banner').classList.remove('hidden');
+
+            const p = Math.round((score / data.length) * 100);
+            const name = iN.value.trim();
+
+            let remText = "";
+            if (p === 100) remText = `Outstanding, ${name}! You have mastered designing and publishing web pages using templates.`;
+            else if (p >= 80) remText = `Excellent work, ${name}. You show strong competence in organizing, customizing, and publishing template-based web pages.`;
+            else if (p >= 50) remText = `Well done, ${name}. You passed—review the rationales below to strengthen your template customization and publishing skills.`;
+            else remText = `${name}, more practice on website design using templates is needed. Review the rationales below and retake the quiz.`;
+
+            document.getElementById('pct').innerText = p;
+            document.getElementById('raw').innerText = `${score} / ${data.length}`;
+            document.getElementById('rn').innerText = name;
+            document.getElementById('ri').innerText = iI.value.trim() || "N/A";
+            document.getElementById('ra').innerText = attempts;
+            document.getElementById('rt').innerText = document.getElementById('timer').innerText;
+            document.getElementById('remarks').innerText = remText;
+
+            const g = document.getElementById('grade');
+            g.innerText = p >= 50 ? "RESULT: PASSED" : "RESULT: FAILED, RETAKE QUIZ";
+            g.className = `mt-6 inline-block px-8 py-2 rounded-full font-black text-sm uppercase tracking-widest ${p >= 50 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`;
+
+            const list = document.getElementById('revList');
+            list.innerHTML = '';
+            history.forEach((h, i) => {
+                const d = document.createElement('div');
+                d.className = `p-6 rounded-[30px] border-l-[10px] mb-4 ${h.isC ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`;
+                d.innerHTML = `
+                    <p class="font-black text-slate-800">${i + 1}. ${h.q}</p>
+                    <p class="text-xs mt-3"><b>Pupil's Choice:</b> ${h.u} ${h.isC ? '✅' : '❌'}</p>
+                    ${!h.isC ? `<p class="text-xs text-green-700"><b>Correct Answer:</b> ${h.c}</p>` : ''}
+                    <div class="mt-4 p-4 bg-white/60 rounded-2xl text-[10px] text-slate-600 border border-slate-100 italic">
+                        <b class="text-indigo-600 uppercase tracking-widest block mb-1">Mr. Katongo's Rationale:</b>${h.r}
+                    </div>`;
+                list.appendChild(d);
+            });
+
+            // AUTOMATIC SUBMISSION TO GOOGLE SHEETS
+            submitToSheets(true);
+        }
+
+        function submitToSheets(isAuto = false) {
+            const btn = document.getElementById('submitBtn');
+            const statusEl = document.getElementById('auto-status');
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbzgT05HBRdUdtZNJMrbs6674BaAqC3NTOpdEIhDJGEQYQb871YIooRED5BwyU4ce-Jl/exec';
+
+            if (!isAuto) {
+                btn.innerText = "Processing...";
+                btn.disabled = true;
+            }
+
+            const payload = {
+                name: iN.value.trim(),
+                sid: iI.value.trim() || "N/A",
+                pct: Math.round((score / data.length) * 100),
+                duration: document.getElementById('timer').innerText,
+                subject: "ICT - Website Design (Templates)"
+            };
+
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                cache: 'no-cache',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(() => {
+                if (isAuto) {
+                    statusEl.innerText = "Results auto-processed successfully ✅";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-green-600 uppercase italic";
+                }
+                btn.innerText = "Processed ✅";
+                btn.classList.replace('bg-orange-500', 'bg-green-600');
+                btn.disabled = true;
+            }).catch(error => {
+                console.error("Error:", error);
+                if (isAuto) {
+                    statusEl.innerText = "Auto-submit failed. Please use manual button.";
+                    statusEl.className = "mt-4 text-[10px] font-bold text-red-500 uppercase italic";
+                } else {
+                    btn.innerText = "Retry Submit";
+                    btn.disabled = false;
+                    alert("Submission failed. Check your connection.");
+                }
+            });
+        }
+
+        function restart() {
+            attempts++;
+            cur = 0;
+            score = 0;
+            history = [];
+            t = 0;
+
+            document.getElementById('timer').innerText = "00:00";
+            document.getElementById('auto-status').innerText = "Attempting automatic submission...";
+            document.getElementById('auto-status').className = "mt-4 text-[10px] font-bold text-slate-400 uppercase italic";
+            document.getElementById('submitBtn').innerText = "Manual Submit";
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').className = "bg-orange-500 text-white px-8 py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl hover:bg-orange-600 transition-all";
+
+            // Hide the results box and affiliate banner for the new attempt
+            document.getElementById('res-box').classList.add('hidden');
+            document.getElementById('affiliate-banner').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+
+            startTimer();
+            show();
+        }
+    </script>
+</body>
+</html>
